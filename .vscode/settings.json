@@ -1,0 +1,35 @@
+{
+  // ---------- FORMAT ON SAVE ----------
+  "editor.formatOnSave": true,
+
+  // Use Prettier as the default formatter (recommended for Next.js)
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+
+  // ---------- ORGANIZE & REMOVE UNUSED IMPORTS ----------
+  // Runs "source.organizeImports" on file save
+  "editor.codeActionsOnSave": {
+    "source.fixAll": "explicit",
+    "source.organizeImports": "explicit",
+    "source.removeUnusedImports": "explicit"
+  },
+
+  // Helps TypeScript auto remove unused imports
+  "typescript.preferences.importModuleSpecifier": "non-relative",
+  "javascript.preferences.importModuleSpecifier": "non-relative",
+
+  // ---------- PRETTIER OPTIONS ----------
+  "prettier.singleQuote": true,
+  "prettier.semi": false,
+  "prettier.trailingComma": "all",
+  "prettier.printWidth": 100,
+
+  // ---------- NEXT.JS & REACT SETTINGS ----------
+  "javascript.updateImportsOnFileMove.enabled": "always",
+  "typescript.updateImportsOnFileMove.enabled": "always",
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "vscode.typescript-language-features"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "vscode.typescript-language-features"
+  }
+}

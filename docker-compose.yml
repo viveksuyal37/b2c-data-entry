@@ -1,0 +1,57 @@
+services:
+  postgres:
+    image: postgis/postgis:15-3.3-alpine
+    container_name: b2c-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: b2c_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+
+  # nextjs:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile
+  #   container_name: b2c-nextjs
+  #   restart: always
+  #   ports:
+  #     - "3001:3001"
+  #   environment:
+  #     - NODE_ENV=production
+  #     - DB_HOST=postgres
+  #     - DB_PORT=5432
+  #     - DB_USERNAME=postgres
+  #     - DB_PASSWORD=postgres
+  #     - DB_DATABASE=b2c_db
+  #     - DB_SSL=false
+  #     - JWT_SECRET=p0PZz!xV@2Rz8qK2U#7kB$M4LwT^c1HjD9gGvS3nEwQf8YpBt
+  #     - JWT_REFRESH_SECRET=R7u@N3c!Q4mP$zT8sV^jK1bW#eF6hG2qL9tR0yP%XcD5vB&nH
+  #   depends_on:
+  #     postgres:
+  #       condition: service_healthy
+  
+  #   entrypoint: ["/bin/sh", "-c"]
+  #   command:
+  #     - |
+  #       echo "Waiting for postgres..."
+  #       while ! nc -z postgres 5432; do sleep 1; done
+  #       echo "Running migrations..."
+  #       npm run migration:run
+  #       echo "Running seeds..."
+  #       npm run seed:data
+  #       echo "Starting Next.js..."
+  #       npm start
+
+volumes:
+  postgres_data:
+  pgadmin_data:
